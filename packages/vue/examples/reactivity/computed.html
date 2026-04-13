@@ -1,0 +1,27 @@
+<script src="../../dist/vue.js"></script>
+
+<div id="app">
+  <p id="p1"></p>
+</div>
+
+<script>
+  const { reactive, effect, computed } = Vue
+
+  // debugger
+  const obj = reactive({
+    name: '张三',
+  })
+
+  const computedName = computed(() => {
+    return 'name: ' + obj.name
+  })
+
+  effect(() => {
+    document.querySelector('#p1').innerText = computedName.value
+  })
+
+  setTimeout(() => {
+    // debugger
+    obj.name = '李四'
+  }, 2000)
+</script>

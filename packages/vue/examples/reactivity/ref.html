@@ -1,0 +1,21 @@
+<script src="../../dist/vue.js"></script>
+
+<div id="app">
+  <p id="p1"></p>
+</div>
+
+<script>
+  const { ref, effect } = Vue
+
+  const obj = ref({
+    name: '张三 ref',
+  })
+
+  effect(() => {
+    document.querySelector('#p1').innerText = obj.value.name
+  })
+
+  setTimeout(() => {
+    obj.value.name = '李四 ref'
+  }, 2000)
+</script>

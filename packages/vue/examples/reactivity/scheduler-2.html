@@ -1,0 +1,31 @@
+<script src="../../dist/vue.js"></script>
+
+<div id="app">
+  <p id="p1"></p>
+</div>
+
+<script>
+  const { reactive, effect, queuePreFlushCb } = Vue
+
+  //   console.log(reactive)
+
+  const obj = reactive({
+    count: 1,
+  })
+
+  effect(
+    () => {
+      console.log(obj.count)
+    },
+    {
+      scheduler() {
+        queuePreFlushCb(() => {
+          console.log(obj.count)
+        })
+      },
+    },
+  )
+
+  obj.count = 2
+  obj.count = 3
+</script>

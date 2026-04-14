@@ -1,4 +1,4 @@
-import { isArray } from '@vue/shared'
+import { extend, isArray } from '@vue/shared'
 import { createDep, type Dep } from './dep'
 import type { ComputedRefImpl } from './computed'
 
@@ -12,6 +12,10 @@ export interface ReactiveEffectOptions {
 
 export function effect<T = any>(fn: () => T, options?: ReactiveEffectOptions) {
   const _effect = new ReactiveEffect(fn)
+
+  if (options) {
+    extend(_effect, options)
+  }
 
   if (!options || !options.lazy) {
     _effect.run()
@@ -54,8 +58,8 @@ export function track(target: object, key: unknown) {
 
   trackEffects(dep)
 
-  console.log('track: 收集依赖')
-  console.log(targetMap)
+  // console.log('track: 收集依赖')
+  // console.log(targetMap)
 }
 
 export function trackEffects(dep: Dep) {
@@ -63,7 +67,7 @@ export function trackEffects(dep: Dep) {
 }
 
 export function trigger(target: object, key: unknown, newValue: unknown) {
-  console.log('trigger: 触发依赖')
+  // console.log('trigger: 触发依赖')
 
   let depsMap = targetMap.get(target)
 

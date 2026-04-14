@@ -1,0 +1,32 @@
+<script src="../../dist/vue.js"></script>
+
+<div id="app">
+  <p id="p1"></p>
+</div>
+
+<script>
+  const { reactive, effect } = Vue
+
+  //   console.log(reactive)
+
+  const obj = reactive({
+    count: 1,
+  })
+
+  effect(
+    () => {
+      console.log(obj.count)
+    },
+    {
+      scheduler() {
+        setTimeout(() => {
+          console.log(obj.count)
+        })
+      },
+    },
+  )
+
+  obj.count = 2
+
+  console.log('代码结束')
+</script>
